@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Sales Letter Is Bleeding Money in Its First 10 Seconds | FixThatCopy.com</title>
+<meta name="description" content="Nielsen Norman Group studied over 2 billion page visits. The first 10 seconds decide whether a visitor stays or leaves. Get your free Bleed Score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1F35; --navy-2:#0F2A45; --card:#1A3855; --ink:#FFFFFF; --soft:rgba(255,255,255,.80); --faint:rgba(255,255,255,.52);
+  --line:rgba(255,255,255,.09); --orange:#E8650A; --orange-deep:#CC5500;
+  --bleed:#E0303A; --bleed-soft:rgba(224,48,58,.22); --ok:#2FB57C; --amber:#E7B53C; --deep:#9E1B32;
+  --paper:#F4EFE4; --paper-ink:#1B2433; --paper-rule:#E2D9C6;
+  --display:'Archivo Black','Arial Black',sans-serif; --label:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif; --type:'Courier Prime','Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.66;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+.col{max-width:860px;margin:0 auto;padding:0 26px}
+p{margin:0 0 22px;color:var(--soft);text-wrap:pretty}
+h1,h2{font-family:var(--display);font-weight:400;color:var(--ink);letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-family:var(--label);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;
+  padding:17px 38px;border-radius:6px;text-decoration:none;box-shadow:0 12px 30px rgba(232,101,10,.38),inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s,background .15s}
+.btn:hover{background:var(--orange-deep);transform:translateY(-2px)}
+
+/* ---------- HERO: headline left, the marked-up script right ---------- */
+.hero{position:relative;overflow:hidden;padding:72px 0 84px;background:radial-gradient(900px 500px at 78% 30%,rgba(224,48,58,.14),transparent 60%),linear-gradient(180deg,rgba(13,31,53,.4),var(--navy) 92%)}
+.hero-grid{max-width:1180px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,4.1rem)}
+.hero h1 .bleed{color:var(--bleed);position:relative;white-space:nowrap}
+.hero h1 .bleed::after{content:"";position:absolute;right:6%;top:86%;width:9px;height:13px;background:var(--bleed);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  animation:drip 3.6s 1.4s infinite ease-in;opacity:0}
+@keyframes drip{0%{transform:translateY(-6px) scale(.4);opacity:0}12%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:1}100%{transform:translateY(22px) scale(.85);opacity:0}}
+.sub{font-family:var(--label);font-weight:600;font-size:clamp(1.35rem,2.4vw,1.75rem);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:22px 0 34px}
+.sheet-wrap{position:relative}
+.sheet{background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:30px 30px 24px 58px;position:relative;transform:rotate(1.4deg);
+  box-shadow:0 40px 80px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.4) inset;
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--paper-rule) 31px 32px);background-position:0 18px;
+  animation:rise .9s .1s both cubic-bezier(.2,.7,.2,1)}
+.sheet::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:rgba(224,48,58,.35)}
+.sheet .head{font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6b6457;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.line{font-family:var(--type);font-size:16.5px;line-height:32px;color:var(--paper-ink);position:relative}
+.tag{font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;display:inline-block;padding:2px 9px;border-radius:3px;margin:10px 0 2px}
+.tag.ok{background:rgba(47,181,124,.16);color:#17784f}
+.tag.bad{background:var(--bleed);color:#fff}
+.gap{font-family:var(--type);font-style:italic;font-size:15px;color:#8a8170;margin:14px 0 4px}
+.mark{background:linear-gradient(transparent 12%,rgba(224,48,58,.30) 12%,rgba(224,48,58,.30) 88%,transparent 88%);background-size:0% 100%;background-repeat:no-repeat;
+  animation:swipe 1.1s 1.1s forwards ease-out;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@keyframes swipe{to{background-size:100% 100%}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotate(3deg)}to{opacity:1;transform:rotate(1.4deg)}}
+.leak-name{font-family:var(--label);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--bleed);margin-left:8px}
+.sheet .foot{margin-top:18px;padding-top:12px;border-top:2px solid var(--paper-ink);display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:var(--label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:#6b6457}
+.sheet .foot b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--bleed);letter-spacing:0}
+.stamp{position:absolute;right:-14px;top:-18px;transform:rotate(9deg);border:3px solid #6b6457;color:#6b6457;font-family:var(--label);font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;font-size:17px;padding:5px 12px;border-radius:4px;background:rgba(244,239,228,.92);animation:stamp .35s 2.1s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{opacity:0;transform:rotate(9deg) scale(1.9)}to{opacity:1;transform:rotate(9deg) scale(1)}}
+.caption{font-size:13.5px;color:var(--faint);margin-top:22px;line-height:1.5;transform:rotate(1.4deg)}
+
+.report{padding-top:26px}
+.r-top{display:flex;gap:22px;align-items:center;margin:4px 0 16px;padding-bottom:14px;border-bottom:2px solid var(--paper-ink)}
+.r-score{display:flex;flex-direction:column;align-items:center;min-width:92px}
+.r-score b{font-family:var(--display);font-weight:400;font-size:52px;line-height:1;color:var(--bleed)}
+.r-score span{font-family:var(--label);font-weight:700;color:#6b6457;font-size:15px;letter-spacing:.08em}
+.r-score em{font-style:normal;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;background:var(--bleed);color:#fff;padding:1px 8px;border-radius:3px;margin-top:6px}
+.r-k{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a8170}
+.r-v{font-family:var(--display);font-size:18px;color:var(--paper-ink);line-height:1.2;margin-bottom:8px}
+.r-v.leakv{color:var(--bleed)}
+.r-find{margin-top:14px;padding:10px 14px;background:rgba(27,36,51,.05);border-left:3px solid var(--paper-ink)}
+.r-find p{margin:2px 0 0;color:var(--paper-ink);font-size:15.5px;line-height:1.45}
+.report .gap{color:var(--bleed);font-style:normal;font-family:var(--label);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.leaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0 30px;padding:0;list-style:none;counter-reset:lk}
+.leaks li{counter-increment:lk;background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px 12px 46px;position:relative;font-family:var(--label);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.2}
+.leaks li::before{content:counter(lk);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--bleed);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.leaks-ttl{font-family:var(--label);font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:6px 0 10px}
+/* ---------- body sections ---------- */
+section{padding:70px 0}
+.band{background:var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);margin-bottom:30px}
+h2 .no{display:block;font-family:var(--label);font-weight:700;font-size:17px;letter-spacing:.16em;color:var(--bleed);margin-bottom:10px;text-transform:uppercase}
+.lead p:first-child::first-letter{font-family:var(--display);float:left;font-size:3.4em;line-height:.9;padding:6px 10px 0 0;color:var(--ink)}
+.flood{padding:86px 0;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(600px 260px at 50% 0%,rgba(224,48,58,.20),transparent 70%)}
+.flood .drop{width:18px;height:26px;margin:0 auto 28px;background:var(--bleed);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:top;animation:fall 2.8s infinite ease-in}
+@keyframes fall{0%{transform:translateY(-18px) scaleY(.6);opacity:0}20%{opacity:1;transform:translateY(0) scaleY(1)}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+.flood p{max-width:780px;margin:0 auto;font-family:var(--display);font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.25;color:var(--ink)}
+.flood p .money{color:var(--bleed)}
+/* range chart */
+.chart{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:26px 24px 16px;margin:34px 0 12px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.chart .ttl{font-family:var(--label);font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+/* Zaah */
+.intro{font-family:var(--display);font-size:clamp(1.45rem,2.8vw,1.95rem);line-height:1.22;color:var(--ink);margin-bottom:26px}
+.photo-slot{display:none}
+.score-row{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;margin:36px 0 30px;padding:28px;background:var(--card);border:1px solid rgba(255,255,255,.14);border-left:5px solid var(--bleed);border-radius:6px 14px 14px 6px}
+.score-row p{margin:0;color:var(--ink)}
+.dial text{font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.dial .needle{transform-origin:150px 150px;transform:rotate(-90deg);animation:needle 1.6s .3s forwards cubic-bezier(.3,1.25,.5,1)}
+@keyframes needle{to{transform:rotate(-48.6deg)}}
+.dial-cap{font-size:13px;color:var(--faint);text-align:center;margin-top:4px;line-height:1.4}
+.asks p{font-size:21px;color:var(--ink)}
+/* the request slip */
+.slip{position:relative;max-width:700px;margin:0 auto;background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:46px 40px 40px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-11px;height:22px;background:radial-gradient(circle at 11px 11px,var(--navy-2) 9px,transparent 10px) repeat-x;background-size:22px 22px}
+.slip p{color:#2b3445;font-size:20px}
+.slip .free{position:absolute;right:26px;top:-24px;background:var(--paper);transform:rotate(-7deg);border:3px solid var(--ok);color:var(--ok);font-family:var(--label);font-weight:700;font-size:20px;letter-spacing:.16em;text-transform:uppercase;padding:3px 12px;border-radius:4px}
+.slip .btn{display:block;text-align:center;margin-top:12px}
+footer{padding:50px 0 40px;text-align:center;font-size:14px;color:var(--faint);background:#081626;border-top:1px solid var(--line)}
+footer a{color:rgba(255,255,255,.7);text-decoration:none}
+.wm{display:inline-block;font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.5px;margin-bottom:18px}
+.wm .w{color:#fff}.wm .o{color:var(--orange)}
+.f-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:46px}.score-row{grid-template-columns:1fr;justify-items:center;text-align:left}.sheet{padding-left:50px}.sheet::before{left:34px}}
+@media(max-width:520px){.sheet{padding:24px 18px 20px 40px}.sheet::before{left:26px}.line{font-size:15px;line-height:29px}.slip{padding:44px 22px 30px}.slip .free{right:14px;top:-20px;font-size:16px}.chart{overflow-x:auto}.chart svg{min-width:640px}.stamp{right:-6px}section{padding:56px 0}.btn{font-size:20px;padding:16px 26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.mark{background-size:100% 100%}.dial .needle{transform:rotate(-48.6deg)}.stamp{opacity:1}}
+
+.tl{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px 22px 14px;margin:30px 0;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow-x:auto}
+.tl .ttl{font-family:var(--label);font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.tl svg{width:100%;height:auto;display:block;min-width:600px}
+.tl text{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.big4{font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--ink);text-align:center;margin:10px 0 28px;line-height:1.15}
+.big4 span{color:var(--bleed)}
+.first4{background:rgba(224,48,58,.30);outline:2px dashed var(--bleed);outline-offset:2px;border-radius:2px}
+.r-score.leaking b{color:var(--amber)} .r-score.leaking em{background:var(--amber);color:#1b2433}
+.mark.amber{background-image:linear-gradient(transparent 12%,rgba(231,181,60,.45) 12%,rgba(231,181,60,.45) 88%,transparent 88%)}
+.r-v.leakv.amber{color:#a87a10}
+.sub-note{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bleed);margin:6px 0 2px}
+/* ---------- hero mockups: the real thing being graded, with its report pinned on ---------- */
+.mock-wrap{position:relative;max-width:520px;margin:0 auto;width:100%}
+.mock-tag{position:absolute;z-index:3;font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--bleed);padding:4px 11px;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.mock-tag.amber{background:var(--amber);color:#1b2433}
+.mock-tag::after{content:"";position:absolute;left:18px;bottom:-9px;border:5px solid transparent;border-top:5px solid var(--bleed)}
+.mock-tag.amber::after{border-top-color:var(--amber)}
+/* the simulated Facebook ad */
+.fbad{background:#fff;color:#050505;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-1.2deg);overflow:hidden;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;animation:rise .8s both}
+.fb-top{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.fb-av{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ffd28a,#e8812b 70%);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.fb-name{font-weight:700;font-size:15px;line-height:1.2}
+.fb-sp{font-size:13px;color:#65676b;display:flex;align-items:center;gap:4px;line-height:1.3}
+.fb-dots{margin-left:auto;color:#65676b;font-size:22px;letter-spacing:1px;line-height:1}
+.fb-text{font-size:15.5px;line-height:1.38;color:#050505;margin:0;padding:2px 14px 8px}
+.pen{position:relative;white-space:nowrap}
+.pen::after{content:"";position:absolute;left:-7px;right:-7px;top:-5px;bottom:-5px;border:2.5px solid var(--bleed);border-radius:50% 46% 52% 44%/60% 50% 55% 45%;transform:rotate(-2deg);pointer-events:none}
+.fb-img{display:block;width:100%;height:auto;border-top:1px solid #e4e6eb}
+.fb-link{display:flex;align-items:center;gap:12px;background:#f0f2f5;padding:10px 14px}
+.fb-link .k{font-size:12px;color:#65676b;text-transform:uppercase;letter-spacing:.02em}
+.fb-link .h{font-weight:700;font-size:15px;line-height:1.25}
+.fb-cta{margin-left:auto;flex:none;background:#e4e6eb;color:#050505;font-weight:600;font-size:14px;padding:8px 14px;border-radius:6px}
+.fb-bar{display:flex;justify-content:space-around;border-top:1px solid #e4e6eb;margin:0 12px;padding:8px 0 10px;color:#65676b;font-weight:600;font-size:14px}
+/* the simulated sales letter, open in a browser */
+.letter{background:#fff;color:#111;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-1.2deg);overflow:hidden;animation:rise .8s both}
+.lt-bar{display:flex;align-items:center;gap:6px;background:#e8e8ea;padding:9px 12px}
+.lt-bar i{width:10px;height:10px;border-radius:50%;background:#c9c9cd;display:block}
+.lt-bar i:nth-child(1){background:#ef6b5e}.lt-bar i:nth-child(2){background:#f4be4f}.lt-bar i:nth-child(3){background:#61c454}
+.lt-bar b{flex:1;height:18px;margin-left:10px;border-radius:9px;background:#fff;display:block}
+.lt-page{position:relative;padding:26px 30px 0;height:420px;overflow:hidden}
+.lt-page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
+.lt-head{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:27px;line-height:1.18;color:#c8102e;text-align:center;margin:0 0 16px;letter-spacing:-.005em}
+.lt-head span{background:linear-gradient(transparent 10%,rgba(231,181,60,.55) 10%,rgba(231,181,60,.55) 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px}
+.lt-rule{height:2px;background:#111;width:38%;margin:0 auto 18px}
+.lt-p{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.55;color:#111;margin:0 0 12px}
+.greek{display:block;height:9px;border-radius:5px;background:#dcdcdc;margin:0 0 13px}
+.greek.gap{margin-bottom:24px}
+/* the report strip pinned to the mockup */
+.verdict{position:relative;z-index:2;background:var(--paper);color:var(--paper-ink);border-radius:4px;margin:-46px -8px 0 34px;padding:16px 18px 14px;transform:rotate(1.6deg);box-shadow:0 26px 60px rgba(0,0,0,.5);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;animation:rise .8s .25s both}
+.verdict .r-score b{font-size:44px}
+.verdict .v-leak{font-family:var(--display);font-size:18px;color:var(--bleed);line-height:1.15;margin:1px 0 8px}
+.verdict.leaking .v-leak{color:#a87a10}
+.verdict .v-k{font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a8170}
+.verdict p{margin:1px 0 8px;color:var(--paper-ink);font-size:14.5px;line-height:1.42}
+.verdict p:last-child{margin-bottom:0}
+.verdict .stamp{right:-10px;top:-20px}
+.mock-wrap .caption{transform:none;margin:20px 0 0 34px}
+@media(max-width:520px){.lt-page{padding:20px 18px 0;height:360px}.lt-head{font-size:22px}.verdict{margin:-40px 0 0 10px;grid-template-columns:70px 1fr;gap:10px;padding:14px 14px 12px}.verdict .r-score{min-width:0}.verdict .r-score b{font-size:36px}.mock-wrap .caption{margin-left:10px}.fb-text{font-size:14.5px}}
+html,body{overflow-x:clip}/* ---------- exit pop-up (copied from the homepage) ---------- */
+.exit-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(5,12,22,.78);align-items:center;justify-content:center;padding:20px}
+.exit-overlay.show{display:flex}
+.exit-box{position:relative;max-width:560px;background:var(--paper);color:var(--paper-ink);border-radius:8px;padding:40px 34px 30px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.exit-box h2{color:var(--paper-ink);font-size:clamp(1.5rem,3vw,2rem);margin-bottom:18px}
+.exit-box p{color:#2b3445;font-size:18px}
+.exit-box .btn{display:block;text-align:center;margin-top:10px}
+.exit-dismiss{display:block;margin:16px auto 0;background:none;border:0;color:#6b6457;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.pform label.k,.pform .k{display:block;font-family:var(--label);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#6b6457;margin:20px 0 7px}
+.pform input[type=text],.pform input[type=email],.pform input[type=url],.pform textarea{width:100%;font:inherit;font-size:18px;color:var(--paper-ink);background:#fff;border:2px solid #d8cfbb;border-radius:6px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+.pform textarea{min-height:220px;resize:vertical;font-family:var(--type);font-size:16px;line-height:1.5}
+.pform input:focus,.pform textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,101,10,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.col1{flex-direction:column}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;border:2px solid #d8cfbb;background:#fff;border-radius:999px;padding:8px 16px;font-size:17px;color:var(--paper-ink);cursor:pointer;transition:all .15s;line-height:1.3}
+.chips.col1 .chip span{border-radius:8px}
+.chip input:checked+span{border-color:var(--orange);background:rgba(232,101,10,.10);box-shadow:inset 0 0 0 1px var(--orange);font-weight:700}
+.chip input:focus-visible+span{outline:3px solid rgba(232,101,10,.45);outline-offset:2px}
+.chips.nudge{animation:nudge .45s}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pform .help{font-size:15.5px;color:#5c5546;margin:8px 0 0;line-height:1.45}
+.pform .counter{font-family:var(--type);font-size:14px;color:#8a8170;margin-top:6px}
+.pform button.btn{border:0;cursor:pointer;width:100%;margin-top:26px}
+.pform button.btn[disabled]{opacity:.6;cursor:wait}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;font-size:16.5px;line-height:1.4}
+.msg.err{display:block;background:rgba(224,48,58,.10);color:#a3141f;border-left:4px solid var(--bleed)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pform .fine{font-size:15px;color:#6b6457;margin:14px 0 0;text-align:center}
+.exit-box{width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow-y:auto;padding:38px 32px 26px}
+.exit-box h2{margin-bottom:10px}
+.exit-box>div>p{font-size:18px;margin-bottom:4px}
+.exit-box .pform .k{margin-top:16px}
+.exit-box .pform button.btn{margin-top:20px}
+.exit-x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:32px;line-height:1;color:#8a8170;cursor:pointer;padding:4px 10px}
+.exit-x:hover{color:var(--paper-ink)}
+.done-tick{width:58px;height:58px;border-radius:50%;background:var(--ok);position:relative;margin:4px 0 18px}
+.done-tick::after{content:"";position:absolute;left:21px;top:12px;width:13px;height:24px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+@media(max-width:520px){.exit-overlay{padding:12px;align-items:flex-end}.exit-box{padding:32px 20px 18px;border-radius:12px 12px 8px 8px}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e57f0b49-dcfe-44ba-b29e-dbcea45e1917"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Your sales letter is <span class="bleed">bleeding money</span> in its first 10 seconds</h1>
+      <p class="sub">I'll show you exactly where</p>
+      <a class="btn" href="grader.html?type=letter" data-umami-event="cta-letter-hero">Get my free Bleed Score</a>
+    </div>
+    <div class="mock-wrap" aria-label="Example: an invented text sales letter with its Bleed Score report">
+      <div class="mock-tag amber" style="left:22px;top:22px">Headline: first 10 seconds</div>
+      <div class="letter">
+        <div class="lt-bar"><i></i><i></i><i></i><b></b></div>
+        <div class="lt-page">
+          <h3 class="lt-head" style="margin-top:14px"><span>Attention Adults Over 50 Who Want Better Joint Comfort Every Day</span></h3>
+          <div class="lt-rule"></div>
+          <p class="lt-p">Dear Friend,</p>
+          <p class="lt-p">Millions of people deal with joint stiffness, and a growing number are looking for a gentler daily option that fits their routine.</p>
+          <i class="greek" style="width:100%"></i><i class="greek" style="width:96%"></i><i class="greek gap" style="width:62%"></i><i class="greek" style="width:100%"></i><i class="greek" style="width:93%"></i><i class="greek" style="width:98%"></i><i class="greek gap" style="width:48%"></i><i class="greek" style="width:100%"></i><i class="greek" style="width:90%"></i>
+        </div>
+      </div>
+      <div class="verdict leaking" style="margin-top:-46px" aria-label="Bleed Score report for this Sales letter">
+        <div class="stamp">Example</div>
+        <div class="r-score leaking"><b>23</b><span>/100</span><em>Leaking</em></div>
+        <div>
+          <div class="v-k">Primary leak</div>
+          <div class="v-leak">Relevance Gap</div>
+          <div class="v-k">Why it loses the reader</div>
+          <p>The headline names a crowd and a category, so nobody feels like you saw their specific morning.</p>
+          <div class="v-k">What to test</div>
+          <p>Name the exact moment, the first step out of bed, and the reader will feel you're writing to them.</p>
+        </div>
+      </div>
+      <p class="caption">Example report. The offer and the letter are invented to show what you get back.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="col lead">
+    <p>This letter used to work. You know it did because you have the numbers to prove it. Then something shifted. The conversions softened. You tested a new headline. New bullets. A new price. You sent more traffic. The numbers barely moved. The letter that used to be your control is now the thing you're apologizing for, and nothing you've tested since has told you why it stopped.</p>
+    <p>Until you know exactly where the exit is, every test just moves more people to it faster.</p>
+    <p>Nobody rushes to fix the letter that's almost working. That's the most expensive version of this problem. A letter that clearly fails gets pulled and rewritten. A letter that limps along just keeps limping. It drains your ad dollars while you tell yourself the next test will turn it around.</p>
+    <p>The dashboard looks okay. Numbers that aren't bad enough to act on. Like a tap dripping over a sink. Nobody shuts it off because nobody calls it a flood.</p>
+  </div>
+</section>
+
+<div class="flood">
+  <div class="drop" aria-hidden="true"></div>
+  <p>But <span class="money">$300 to $1,000 a day</span> leaving your account into an opening you cannot name is a flood. You just can't see where the pipe broke.</p>
+</div>
+
+<section class="band">
+  <div class="col">
+    <h2>The break happens before the pitch</h2>
+    <p>Nielsen Norman Group studied over 2 billion page visits. The first 10 seconds decide whether a visitor stays or leaves. In that window, a reader takes in your headline and your first few lines. That decision happens in those first 10 seconds, long before the price or the guarantee shows up.</p>
+    <div class="tl" role="img" aria-label="Nielsen Norman Group: the first 10 seconds decide whether a visitor stays or leaves; visitors who stay past 10 seconds are still likely to leave in the next 20; the leaving levels off around 30 seconds.">
+      <div class="ttl">A visitor's first 30 seconds on a page (Nielsen Norman Group)</div>
+      <svg viewBox="0 0 760 150" aria-hidden="true">
+        <rect x="40" y="56" width="227" height="40" rx="5" fill="rgba(224,48,58,.78)"/>
+        <text x="153" y="82" fill="#fff" font-size="17" text-anchor="middle">STAY OR LEAVE IS DECIDED</text>
+        <rect x="271" y="56" width="449" height="40" rx="5" fill="rgba(224,48,58,.28)"/>
+        <text x="493" y="82" fill="#fff" font-size="17" text-anchor="middle">STILL LIKELY TO LEAVE</text>
+        <line x1="40" y1="112" x2="740" y2="112" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+        <g fill="rgba(255,255,255,.6)" font-size="15" text-anchor="middle"><text x="40" y="136">0 S</text><text x="267" y="136">10 S</text><text x="493" y="136">20 S</text><text x="720" y="136">30 S: LEAVING LEVELS OFF</text></g>
+        <text x="40" y="38" fill="#fff" font-size="16">YOUR HEADLINE AND FIRST FEW LINES</text>
+      </svg>
+    </div>
+    <p>A reader who leaves in that window can never buy. The ad dollars that brought them are already gone. You paid for the visit. They just didn't stay for the letter.</p>
+    <p>The first 1,000 words your prospect reads, headline included, are the opening. Lose someone there and they never see the close.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <p class="intro">My name is Zaah Fonderson, and I'm a Sales Message Diagnostician.</p>
+    <p>When you send me your sales letter, I read your opening and you get back a written report. That report looks for all 7 ways an opening loses a reader before the offer ever appears. A written opening fails in the same 7 ways a VSL or an ad does. I personally review every report before it goes out.</p>
+    <div class="leaks-ttl">The 7 leak types</div>
+    <ol class="leaks"><li>Hook-Buyer Misalignment</li><li>Relevance Gap</li><li>Authority Before Empathy</li><li>Proof Without Resolution</li><li>Logic Bridge Collapse</li><li>Momentum Drag</li><li>Identity Displacement</li></ol>
+    <div class="score-row">
+      <div>
+        <svg class="dial" viewBox="0 0 300 215" role="img" aria-label="Example Bleed Score dial at 23 out of 100, in the Leaking band">
+          <path d="M 40.0 150.0 A 110 110 0 0 1 59.8 87.0" stroke="#2FB57C" stroke-width="22" fill="none"/>
+          <path d="M 62.2 83.7 A 110 110 0 0 1 114.0 46.0" stroke="#E7B53C" stroke-width="22" fill="none"/>
+          <path d="M 118.0 44.8 A 110 110 0 0 1 198.1 51.1" stroke="#E0303A" stroke-width="22" fill="none"/>
+          <path d="M 201.8 52.9 A 110 110 0 0 1 260.0 150.0" stroke="#9E1B32" stroke-width="22" fill="none"/>
+          <g class="needle"><line x1="150" y1="150" x2="150" y2="58" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="150" cy="150" r="11" fill="#fff"/>
+          <text x="40" y="172" fill="rgba(255,255,255,.55)" font-size="14" text-anchor="middle">0</text>
+          <text x="260" y="172" fill="rgba(255,255,255,.55)" font-size="14" text-anchor="middle">100</text>
+          <text x="150" y="207" fill="#fff" font-size="34" text-anchor="middle">23 <tspan font-size="18" fill="rgba(255,255,255,.6)">/100</tspan></text>
+        </svg>
+        <div class="dial-cap">Example score: 23, Leaking band<br>Healthy 0 to 19 &middot; Leaking 20 to 39 &middot; Bleeding 40 to 64 &middot; Hemorrhaging 65 to 100</div>
+      </div>
+      <p>After that, you get a Bleed Score&trade;. One number, 0 to 100. Lower is better. The report names the exact lines where the loss happens and tells you which of the 7 leak types they are.</p>
+    </div>
+    <p>That number makes the invisible visible. You stop guessing. You stop testing things that aren't the problem. You have a specific target for the rewrite instead of a vague direction.</p>
+    <div class="asks"><p>Your copywriter needs a brief? The report names the exact lines and the exact leak type. That's the brief. Your conversion rate dropped after a stable stretch? There are 2 leak types that appear most often when an opening that worked stops working. The report finds them. Your affiliates went quiet? A score in the healthy band gives them a concrete reason to promote again.</p></div>
+  </div>
+</section>
+
+<section id="score" class="band">
+  <div class="col">
+    <h2 style="text-align:center">The Bleed Score&trade; is free</h2>
+    <div class="slip">
+      <div class="free">Free</div>
+      <p>Paste your sales letter or drop me the link. I read your opening. You get back a written report that checks it against all 7 leak types and quotes the exact lines that are losing readers. I personally review every report before it goes out, and it comes back within 24 to 48 hours.</p>
+      <p>The report is precise enough to hand a copywriter as a brief. You'll know exactly what to fix and where. No more spending into a problem you can't name.</p>
+      <a class="btn" href="grader.html?type=letter" data-umami-event="cta-letter">Get my free Bleed Score</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="col">
+    <a class="wm" href="index.html" aria-label="FixThatCopy.com home"><span class="w">FixThat</span><span class="o">Copy</span></a>
+    <div class="f-links">
+      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="cookies.html" target="_blank" rel="noopener noreferrer">Cookies</a>
+      <a href="terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      <a href="disclaimer.html" target="_blank" rel="noopener noreferrer">Disclaimer</a>
+      <a href="affiliates.html" target="_blank" rel="noopener noreferrer">Affiliates</a>
+    </div>
+  </div>
+</footer>
+<div class="exit-overlay" id="exitOverlay" role="dialog" aria-modal="true" aria-labelledby="exitHead">
+    <div class="exit-box">
+      <button class="exit-x" type="button" aria-label="Close" data-close>&times;</button>
+      <div id="exitAsk">
+        <h2 id="exitHead">Before you go, get your free Bleed Score&trade;</h2>
+        <p>Paste your opening below, or drop in a link to the page where it runs. Within 24 to 48 hours of the words being with us, you get back a Bleed Score and a written report on your opening.</p>
+        <form id="exitForm" class="pform" novalidate autocomplete="on">
+          <div class="k" id="exChoiceK">What are we reviewing?</div>
+          <div class="chips" id="exChips" role="radiogroup" aria-labelledby="exChoiceK"><label class="chip"><input type="radio" name="copytype" value="Ad"><span>Ad</span></label><label class="chip"><input type="radio" name="copytype" value="VSL"><span>VSL</span></label><label class="chip"><input type="radio" name="copytype" value="Sales Letter" checked><span>Sales letter</span></label></div>
+          <label class="k" for="exText">Paste your words here</label>
+          <textarea id="exText" name="vsl_text" style="min-height:120px" placeholder="Your ad copy, VSL opening, or the first lines of your sales letter"></textarea>
+          <label class="k" for="exLink">Or paste a link to the page where it runs</label>
+          <input type="url" id="exLink" name="vsl_url" maxlength="500" inputmode="url" placeholder="https://...">
+          <label class="k" for="exEmail">Your email (the report arrives here)</label>
+          <input type="email" id="exEmail" name="email" autocomplete="email">
+          <input type="hidden" name="qualifier" value="Exit pop-up">
+          <input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+          <button class="btn" id="exBtn" type="submit" data-umami-event="exit-modal-submit">Send me my Bleed Score</button>
+          <div class="msg" id="exMsg" role="status"></div>
+        </form>
+        <button class="exit-dismiss" type="button" data-close>I'll come back for this later.</button>
+      </div>
+      <div id="exitDone" hidden>
+        <div class="done-tick" aria-hidden="true"></div>
+        <h2>You're in</h2>
+        <p>A confirmation from zaah@fixthatcopy.com is on its way. Your Bleed Score&trade; and written report come back within 24 to 48 hours of the words being with us.</p>
+      </div>
+    </div>
+  </div>
+<script>
+
+  // Computer: fires when the mouse heads off the top of the window.
+  // Phone or tablet: fires on a quick scroll back up after reading, when the visitor comes back
+  // to the tab after leaving it, (sales pages: no timer).
+  (function () {
+    var KEY = 'ftc-exit-shown';
+    var COLLECTOR_URL = 'https://script.google.com/macros/s/AKfycbwzAuz-b9tIbeqHpQGOMjUgxKqiC4DyOZtI9mFqrn222TafOcp9pgGTu5QLA8gSxogL/exec';
+    var ERR_LINK = "That link doesn't look right. Check that it starts with http:// or https:// and try again.";
+    var ERR_NONE = "We need your words to run a review. Paste your opening above, or give us a link to the page where it runs.";
+    var ERR_EMAIL = "That email address doesn't look right. Check it so the report reaches you.";
+    var overlay = document.getElementById('exitOverlay');
+    var form = document.getElementById('exitForm');
+    var btn = document.getElementById('exBtn');
+    var msg = document.getElementById('exMsg');
+    var shown = false, picked = false;
+    function seen() { try { return localStorage.getItem(KEY); } catch (err) { return null; } }
+    function remember() { try { localStorage.setItem(KEY, '1'); } catch (err) {} }
+    function showOnce(why) {
+      if (shown || picked || seen()) return;
+      shown = true;
+      remember();
+      overlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      if (window.umami) umami.track('exit-modal-shown', { trigger: why });
+    }
+    function hide() {
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="grader.html"]'), function (a) {
+      a.addEventListener('click', function () { picked = true; });
+    });
+    document.addEventListener('mouseout', function (ev) {
+      if (!ev.relatedTarget && ev.clientY <= 0) showOnce('mouse');
+    });
+    var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    if (touch) {
+      var maxY = 0, lastY = window.scrollY, lastT = Date.now();
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, t = Date.now();
+        if (y > maxY) maxY = y;
+        if (maxY > 400 && lastY - y > 120 && t - lastT < 300) showOnce('scroll-up');
+        lastY = y; lastT = t;
+      }, { passive: true });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') showOnce('came-back');
+      });
+    }
+    if (/[?&]exit=1\b/.test(location.search)) setTimeout(function () { shown = true; overlay.classList.add('show'); }, 300); // ?exit=1 = preview for review, ignores the once-only note
+    Array.prototype.forEach.call(overlay.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', hide);
+    });
+    overlay.addEventListener('click', function (ev) { if (ev.target === overlay) hide(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(); });
+
+    function fail(text) { msg.className = 'msg err'; msg.textContent = text; }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg.className = 'msg';
+      var chips = document.getElementById('exChips');
+      if (!form.querySelector('input[name="copytype"]:checked')) {
+        chips.classList.remove('nudge'); void chips.offsetWidth; chips.classList.add('nudge');
+        return;
+      }
+      var url = document.getElementById('exLink').value.trim();
+      var email = document.getElementById('exEmail').value.trim();
+      var words = document.getElementById('exText').value.trim();
+      if (words.length < 150 && !url) return fail(ERR_NONE);
+      if (words.length < 150 && !/^https?:\/\/[^\s]+\.[^\s]+/.test(url)) return fail(ERR_LINK);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(ERR_EMAIL);
+      btn.disabled = true;
+      fetch(COLLECTOR_URL, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.ok) {
+            document.getElementById('exitAsk').hidden = true;
+            document.getElementById('exitDone').hidden = false;
+            var picked2 = form.querySelector('input[name="copytype"]:checked');
+            if (window.umami) umami.track('exit-modal-sent', { type: picked2 ? picked2.value : 'unset' });
+          } else {
+            fail(j.error || 'Something went wrong. Try again.');
+          }
+        })
+        .catch(function () { fail('Could not reach the server. Try again in a minute.'); })
+        .finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>

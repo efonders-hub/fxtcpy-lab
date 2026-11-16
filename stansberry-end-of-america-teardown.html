@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A structural teardown of Porter Stansberry's End of America VSL, one of the most studied financial VSLs ever written. It scores a 60 on the Bleed Index. Here is the one structural leak in its opening, named and located.">
+<meta name="description" content="A structural teardown of Porter Stansberry's End of America VSL, one of the most studied financial VSLs ever written. It scores a 60 on the Bleed Score. Here is the one structural leak in its opening, named and located.">
 <title>Porter Stansberry's "End of America" VSL: A Structural Teardown | FixThatCopy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0D1F35; --card: #1A3855; --surface: #0F2A45;
@@ -75,19 +78,47 @@
           font-family: Arial, sans-serif; font-size: .92rem;
           color: rgba(255,255,255,0.45); line-height: 1.65; }
 </style>
+<style>
+
+:root{--bg:#0D1F35;--card:#1A3855;--surface:#0F2A45;--orange:#E8650A;--gridline:rgba(255,255,255,.09)}
+html{font-size:20px}
+html,body{overflow-x:clip}
+body{font-family:'DM Sans',Helvetica,Arial,sans-serif;padding:0;line-height:1.66;-webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+main{max-width:760px;padding:2.4rem 26px 4rem}
+.topbar{max-width:1180px;margin:0 auto;padding:22px 26px 0}
+.wm{display:inline-block;font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:24px;letter-spacing:-.5px;text-decoration:none;line-height:1}
+.wm .w{color:#fff}.wm .o{color:#E8650A}
+h1{font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400;letter-spacing:-.015em;line-height:1.12;
+  font-size:clamp(1.8rem,4.4vw,2.7rem);text-wrap:balance}
+h2{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.16em}
+.brand,.logo-sub,.scorecard .meta,.tcard .meta,.seam .lbl,.band .n,.tcard .go{font-family:'Barlow Condensed',Arial,sans-serif;letter-spacing:.08em}
+.scorecard .big,.tcard .big{font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400}
+.scorecard,.tcard,.seam,.cta,.stack{border-radius:10px}
+blockquote{font-style:normal;font-family:'Courier Prime','Courier New',monospace;font-size:.95rem}
+.btn{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.85rem 1.8rem;box-shadow:0 12px 30px rgba(232,101,10,.38),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn{line-height:1.25;text-align:center}
+.btn:hover{background:#CC5500}
+footer.site{padding:50px 0 40px;text-align:center;font-size:14px;color:rgba(255,255,255,.52);background:#081626;border-top:1px solid rgba(255,255,255,.09);font-family:'DM Sans',Arial,sans-serif}
+footer.site a{color:rgba(255,255,255,.7);text-decoration:none}
+footer.site .wm{margin-bottom:18px}
+footer.site .f-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+@media(max-width:620px){main{padding:1.8rem 20px 3rem}h1{font-size:1.7rem}}
+</style>
+
   <script defer src="https://cloud.umami.is/script.js" data-website-id="e57f0b49-dcfe-44ba-b29e-dbcea45e1917"></script>
 </head>
 <body>
+<div class="topbar"><a class="wm" href="/" aria-label="FixThatCopy.com home"><span class="w">FixThat</span><span class="o">Copy</span></a></div>
 <main>
-  <div class="logo">
-    <span class="logo-wm">FixThat<span class="logo-o">Copy</span></span>
-    <span class="logo-sub">VSL Lead Diagnostics</span>
-  </div>
 
   <div class="brand">FixThatCopy &middot; VSL Teardowns &middot; No. 02</div>
 
-  <h1>Porter Stansberry's "End of America" is a masterclass. Our engine found the one crack in its opening.</h1>
-  <p class="dek">A structural read of the "End of America" opening, scored on the Bleed Index&trade;, praise first and cuts earned.</p>
+  <h1>Porter Stansberry's "End of America" is a masterclass. Our review found the one crack in its opening.</h1>
+  <p class="dek">A structural review of the "End of America" opening, scored on the Bleed Score&trade;, praise first and cuts earned.</p>
   <div class="seriesnote">Every VSL we tear down is a proven public winner. We study up, never down. Client work stays private.</div>
 
   <div class="scorecard">
@@ -96,15 +127,15 @@
       <div class="meta"><span class="k">Band</span><span class="v" style="color:var(--orange)">Bleeding</span></div>
       <div class="meta"><span class="k">Primary leak</span><span class="v">Authority Before Empathy</span></div>
     </div>
-    <div class="note">This score is our engine's structural read of the opening minutes only. It is not a comment on the VSL's sales history, forecasting record, or results. Scored against the same seven named structural leaks, every opening the same way. <a href="/bleed-index.html">See all seven and how the score works.</a></div>
+    <div class="note">This score reflects a review of the opening minutes only. It is not a comment on the VSL's sales history, forecasting record, or results. Scored against the same seven named structural leaks, every opening the same way. <a href="/bleed-index.html">See all seven and how the score works.</a></div>
   </div>
 
   <h2>The frame</h2>
   <p>This VSL ran.</p>
-  <p>Not for a week. Not in a single market.</p>
+  <p>It ran across markets, and it ran for years.</p>
   <p>It ran long enough and hard enough to be cited in direct-response circles more than a decade later.</p>
-  <p>That is the only credential a structural read needs.</p>
-  <p>We are here to trace the mechanics under the persuasion, leaving the forecasting itself out of the read.</p>
+  <p>That is the only credential a structural review needs.</p>
+  <p>We are here to trace the mechanics under the persuasion, leaving the forecasting itself out of the review.</p>
   <p>When copy wins at that scale, something inside the architecture is working.</p>
   <p>Finding what it is, and naming the one crack, is what this series does.</p>
   <p>Read the opening of "End of America" the way a safecracker reads a lock. Feel the tumblers. Then you'll understand both the praise and the bleed.</p>
@@ -116,8 +147,8 @@
   <p>The reader's hand goes up before their guard does.</p>
   <p>Forbidden-knowledge framing is among the oldest moves in direct response. It works because the brain treats prohibition as proof of value.</p>
   <p>Tell people to look away and they lean in.</p>
-  <p>This version of the move is clean and concrete. No adjective overload. No hedging. Just the warning, the implication of danger, and a dare.</p>
-  <p>Now the concrete stakes. The script lands this passage about daily life:</p>
+  <p>This version of the move is clean and concrete, with no wasted words. Just the warning, the implication of danger, and a dare.</p>
+  <p>Now the concrete stakes. The script delivers this passage about daily life:</p>
   <blockquote>"most Americans will not know what to do when commodity prices, things like milk, bread and gasoline, soar... They won't know what to do when banks close... and their credit cards stop working."</blockquote>
   <p>Notice what is in that passage.</p>
   <div class="stack">
@@ -141,7 +172,7 @@
   <p>The person who engineered this opening knew how to turn resistance into forward motion. That is craft at a high level.</p>
 
   <h2>Where it bleeds</h2>
-  <p>The scoring engine put this opening at 60 out of 100. The band is Bleeding.</p>
+  <p>I reviewed this opening. The Bleed Score&trade; came back at 60 out of 100. The band is Bleeding.</p>
   <p>One primary structural leak accounts for most of that score. The canonical name for it is <a href="/bleed-index.html">Authority Before Empathy</a>.</p>
   <p>Here is where it appears. The opening commits its first words to who the presenter is:</p>
   <div class="stack">
@@ -150,51 +181,64 @@
     <span>A claim, made inside the VSL, of "hundreds of thousands of subscribers in more than 120 countries."</span>
     <span>A claim, made inside the VSL, of having predicted the 2008 collapse.</span>
   </div>
-  <p>We are reading that block for what it does to the reader, not for whether anything it asserts is accurate.</p>
+  <p>We are reviewing that block for what it does to the reader, not for whether anything it asserts is accurate.</p>
   <p>That credential block runs for roughly the first 250 words of the presentation.</p>
   <p>In those 250 words, the reader's own fear about their savings, their mortgage, their grocery bill is not reflected back at them once.</p>
   <p>The reader arrived ready to be afraid. What arrived first was a resume.</p>
   <p>This is the most common leak in authority-led financial copy, full stop. The pattern has nothing to do with the presenter's skill.</p>
   <p>The temptation is almost irresistible for an expert. The expert knows their credentials are real. The expert believes the credentials justify the claims that follow. So the credentials go first.</p>
   <p>But the reader has not yet been given a reason to care about the credentials.</p>
-  <p>The reader is sitting with a quiet private fear. That fear has not been named. That fear has not been touched. And the first 250 words ask them to care about subscriber counts.</p>
+  <p>The reader is sitting with a quiet private fear. That fear is sitting there unnamed and untouched. And the first 250 words ask them to care about subscriber counts.</p>
   <p>Recognition should come before authority in the persuasion chain, and this sequence reversed it.</p>
-  <p>When that order flips, early exits happen. The reader who stays is the reader who was already sold on the topic. The reader on the fence, the one you most need, is the one who clicks away before the milk and bread passage ever lands.</p>
+  <p>When that order flips, early exits happen. The reader who stays is the reader who was already sold on the topic. The reader on the fence, the one you most need, is the one who clicks away before the milk and bread passage ever gets there.</p>
   <p>This is the universal leak.</p>
   <p>Study any authority-led financial VSL from the last thirty years. The pattern repeats. The expert earns the credential. The credential goes at the top. The reader feels unseen. The bleed begins.</p>
 
   <h2>The one fix I'd test</h2>
-  <p>My read is this: the credential block does not need to move.</p>
+  <p>My assessment is this: the credential block does not need to move.</p>
   <p>If this lead were on my bench, I would not reorder a word of the authority proof.</p>
   <p>The firm name, the subscriber count, the 2008 claims the VSL makes, whatever their accuracy, all of it stays in the exact sequence written.</p>
   <p>The test I'd run first is smaller than a rewrite. It is a single earned sentence inserted before "My name is Porter Stansberry," one line that mirrors the reader's money fear back at them.</p>
   <p>Here is the shape of the sentence I would test, dropped in at the seam:</p>
   <div class="seam">
     <p class="lbl">The seam, with the bridge inserted</p>
-    <p class="ctx">...the WARNING has landed, and the reader is bracing for what comes next.</p>
+    <p class="ctx">...the WARNING has hit, and the reader is bracing for what comes next.</p>
     <p class="ins">"I know what is sitting in the back of your mind right now about your savings, your daily costs, and the future you were counting on."</p>
     <p class="ctx">"Hello. My name is Porter Stansberry. A little over ten years ago I founded Stansberry &amp; Associates..." and the credentials continue, unchanged.</p>
   </div>
   <p>That is a rough bridge. The finished line would be built to the exact reader this VSL is speaking to.</p>
-  <p>Even so, it changes what the credentials land on. They now reach a reader who already feels seen.</p>
-  <p>Credentials land harder on a reader who already feels recognized. The resume reads as confirmation when the reader already feels seen, and as interruption when they do not.</p>
+  <p>Even so, it changes what the credentials reach. They hit a reader who already feels seen.</p>
+  <p>Credentials hit harder on a reader who already feels recognized. The resume reads as confirmation when the reader already feels seen, and as interruption when they do not.</p>
   <p>My prediction is that a single bridge sentence at that seam would cut early exits without touching one word of the authority proof that follows.</p>
   <p>That is the test I would run first. One sentence, one seam, and the resume becomes a reward instead of a wall.</p>
 
   <div class="cta">
-    <p><strong>Every VSL opening carries a Bleed Score&trade;. You just watched us find Stansberry's.</strong></p>
+    <p><strong>Every VSL opening carries a Bleed Score&trade;. You just saw it applied to Stansberry's.</strong></p>
     <p>Now find yours.</p>
-    <p>Paste the first 500 to 1,000 words of your script into the VSL Leak Grader.</p>
-    <p>You get your Bleed Index score, your named structural leak, and your own lines quoted back to you. Most reads come back the same day.</p>
-    <p>The Grader is free.</p>
-    <a class="btn" href="/grader.html?utm_source=stansberry-teardown">Score My VSL Opening Free</a>
-    <p style="margin-top:.6rem;font-size:.95rem">See how the score works: <a href="/bleed-index.html">the seven structural leaks</a>. Or read <a href="/vsl-teardowns.html">all the VSL teardowns</a>, each one mapped to its primary leak the same way this one was.</p>
-    <p style="margin-top:.6rem;font-size:.95rem;color:rgba(255,255,255,0.62)">If you want a full diagnostic with a written repair plan for your opening, that is the paid work.</p>
+    <p>Paste the first 500 to 1,000 words of your script into the free Bleed Score&trade; form. Your Bleed Score&trade; comes back to you within 24 to 48 hours.</p>
+    
+    <p>The diagnostic is free.</p>
+    <a class="btn" href="/grader.html?utm_source=stansberry-teardown">Get my free Bleed Score&trade;</a>
+    <p style="margin-top:.6rem;font-size:.95rem">Want to go deeper first? The <a href="/vsl-teardowns.html">teardown library</a> holds the full set, each one mapped to its primary leak the same way this one was.</p>
+    
   </div>
 
-  <p class="sig">Zaah Fonderson<span>VSL Lead Diagnostician</span><span><a href="https://link.fixthatcopy.com/outreach-sig-rewrite">FixThatCopy.com</a></span></p>
+  <p class="sig">Zaah Fonderson<span>Sales Message Diagnostician</span><span><a href="/grader.html">FixThatCopy.com</a></span></p>
 
-  <p class="foot">FixThatCopy is not affiliated with, endorsed by, or connected to Porter Stansberry or Stansberry Research. Short excerpts from the VSL are quoted for commentary, criticism, and education under fair use. This teardown is a structural analysis of persuasion and copy. It offers no view on the accuracy of any financial claim, prediction, or track record in the presentation, and it makes no statement about the offer's sales, revenue, or results. Our praise is directed at the craft of the writing. It is not an endorsement of the accuracy of anything the presentation asserts. For clarity, a U.S. federal court found Mr. Stansberry liable in a separate 2007 securities matter (SEC v. Pirate Investor LLC); we note this solely to make clear we do not vouch for the accuracy of any assertion in the VSL. The Bleed Score is a professional structural opinion produced by the FixThatCopy diagnostic framework.</p>
+  <p class="foot">FixThatCopy is not affiliated with, endorsed by, or connected to Porter Stansberry or Stansberry Research. Short excerpts from the VSL are quoted for commentary, criticism, and education under fair use. This teardown is a structural analysis of persuasion and copy. It offers no view on the accuracy of any financial claim, prediction, or track record in the presentation, and it makes no statement about the offer's sales, revenue, or results. Our praise is directed at the craft of the writing. It is not an endorsement of the accuracy of anything the presentation asserts. For clarity, a U.S. federal court found Mr. Stansberry liable in a separate 2007 securities matter (SEC v. Pirate Investor LLC); we note this solely to make clear we do not vouch for the accuracy of any assertion in the VSL. The Bleed Score&trade; is a professional structural opinion produced by the FixThatCopy diagnostic framework.</p>
 </main>
+<footer class="site">
+  <div class="col">
+    <a class="wm" href="/" aria-label="FixThatCopy.com home"><span class="w">FixThat</span><span class="o">Copy</span></a>
+    <div class="f-links">
+      <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="/cookies.html" target="_blank" rel="noopener noreferrer">Cookies</a>
+      <a href="/terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+      <a href="/disclaimer.html" target="_blank" rel="noopener noreferrer">Disclaimer</a>
+      <a href="/affiliates.html" target="_blank" rel="noopener noreferrer">Affiliates</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

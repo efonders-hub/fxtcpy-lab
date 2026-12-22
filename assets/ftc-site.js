@@ -4,7 +4,8 @@
       free score request records where the visitor came from (the form sends it as the hidden field "source").
    2. The cookie notice. Facebook (Meta Pixel) and Google Ads tracking load only when allowed:
       visitors whose clock is set to a European time zone are asked first and nothing loads until they say yes;
-      everyone else is told, and tracking loads unless they say no. The answer is kept in this browser as
+      everyone else sees no notice unless they open it from the footer (changed 2026-12-22, Emile: the box covered a
+      third of an iPhone screen on arrival from the ads), and tracking loads unless they say no. The answer is kept in this browser as
       ftc-cookie-choice ("yes" or "no"). The "Cookie choices" link in every footer reopens the notice.
    Never sent to Facebook or Google: anything typed into a form, pasted words, links, or email addresses.
    Test switch for the owner: add ?ftc-region=eu or ?ftc-region=world to any page address. */
@@ -171,18 +172,18 @@
     if (!document.getElementById('ftc-cc-style')) {
       var st = document.createElement('style');
       st.id = 'ftc-cc-style';
+      // Thin strip, 2026-12-22 (Emile: "as small and as unobtrusive as possible whilst complying"). The text flows
+      // like a sentence and the two buttons sit at its end. Both buttons look exactly alike, because the European
+      // and UK regulators say "no" must be as easy to see and tap as "yes".
       st.textContent =
-        '#ftc-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:760px;margin:0 auto;' +
-        'background:#0D1F35;color:#fff;border:1px solid #1A3855;border-radius:10px;padding:14px 16px;' +
-        'box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:17px;line-height:1.45;display:flex;flex-wrap:wrap;' +
-        'align-items:center;gap:10px 16px}' +
-        '#ftc-cc p{margin:0;flex:1 1 320px;color:#fff;font-size:17px}' +
+        '#ftc-cc{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#0D1F35;color:#fff;' +
+        'border-top:1px solid #1A3855;box-shadow:0 -2px 10px rgba(0,0,0,.3);padding:8px 12px;' +
+        'padding-bottom:calc(8px + env(safe-area-inset-bottom));font-size:14px;line-height:1.4;text-align:center}' +
+        '#ftc-cc p{display:inline;margin:0;color:#fff;font-size:14px}' +
         '#ftc-cc a{color:#fff;text-decoration:underline}' +
-        '#ftc-cc .b{display:flex;gap:10px;flex-wrap:wrap}' +
-        '#ftc-cc button{font:inherit;font-size:17px;min-height:44px;padding:8px 16px;border-radius:6px;cursor:pointer;' +
-        'border:1px solid #fff}' +
-        '#ftc-cc .y{background:#fff;color:#0D1F35;font-weight:700}' +
-        '#ftc-cc .n{background:transparent;color:#fff}';
+        '#ftc-cc .b{display:inline-flex;gap:8px;margin-left:8px;vertical-align:middle;white-space:nowrap}' +
+        '#ftc-cc button{font:inherit;font-size:14px;line-height:1;min-height:30px;padding:6px 12px;border-radius:4px;' +
+        'cursor:pointer;border:1px solid #fff;background:transparent;color:#fff;font-weight:700}';
       document.head.appendChild(st);
     }
     box = document.createElement('div');
@@ -220,7 +221,9 @@
     wireLabels();
     var choice = getChoice();
     if (choice === 'yes' || (choice !== 'no' && !eu)) loadTracking();
-    if (choice !== 'yes' && choice !== 'no') showNotice();
+    // Emile, 2026-12-22: the notice opens by itself only for visitors in Europe and the UK, where the law says ask
+    // first. Everyone else goes straight to the page; the footer "Cookie choices" link still opens it for anyone.
+    if (eu && choice !== 'yes' && choice !== 'no') showNotice();
     Array.prototype.forEach.call(document.querySelectorAll('[data-ftc-choices]'), function (el) {
       el.addEventListener('click', function (ev) { ev.preventDefault(); showNotice(); });
     });

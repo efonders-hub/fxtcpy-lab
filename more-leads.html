@@ -125,5 +125,28 @@ footer .col{max-width:760px;margin:0 auto;padding:0 24px}
     </div>
   </div>
 </footer>
+<script>
+/* Hidden counter, 2026-12-23 (Emile): shows in Umami how far down the article people get. Sets no cookie, stores nothing.
+   Each point is counted once per page view, and only after a real scroll, so automatic link checkers are left out. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var names = ['article1-reached-1-what-the-opening-is', 'article1-reached-2-the-7-ways', 'article1-reached-3-what-this-costs',
+    'article1-reached-4-how-to-find-out', 'article1-reached-5-before-you-buy', 'article1-reached-6-the-buttons'];
+  var points = [].slice.call(document.querySelectorAll('article h2'), 0, 5).concat(document.querySelector('.btn.door'));
+  if (points.length !== names.length || points.indexOf(null) > -1) return;
+  var scrolled = false, deepest = -1, next = 0;
+  function send() {
+    if (!scrolled || !window.umami) return;
+    while (next <= deepest) umami.track(names[next++]);
+  }
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) deepest = Math.max(deepest, points.indexOf(e.target)); });
+    send();
+  }, { rootMargin: '100000px 0px 0px 0px' }); // a point scrolled past counts as reached, even on a fast flick
+  points.forEach(function (p) { seen.observe(p); });
+  addEventListener('scroll', function () { scrolled = true; send(); }, { passive: true });
+  addEventListener('load', send);
+})();
+</script>
 </body>
 </html>
